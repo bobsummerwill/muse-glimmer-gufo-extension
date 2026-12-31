@@ -841,7 +841,24 @@ tok/s of all requests. All replies are the same
 | 4 | 19.3 → 41.3 | 12.3 → 27.6 |
 | 8 | 31.4 → 58.1 | 17.1 → 35.0 |
 
-The logits of 1,024 tokens have the same hash before and after, in prompt passes and
-as in decoding, and no width changes a result
+Unsloth's `UD-Q5_K_XL` and `UD-Q6_K_XL` hold some `Q8_0` tensors and gain too, measured
+the same way with the same `Q8_0` drafter, which is part of the gain. Their replies are
+the same as well, and prefill is within 1%:
+
+| | `UD-Q5_K_XL` | `UD-Q6_K_XL` |
+| --- | ---: | ---: |
+| 1 row | 120.2 → 102.2 ms | 224.4 → 120.3 ms |
+| 16 rows | 130.2 → 109.7 ms | 260.4 → 140.4 ms |
+| 32 rows | 226.3 → 203.6 ms | 393.2 → 249.5 ms |
+| Draft | 43.8 → 21.1 ms | 44.6 → 21.8 ms |
+| Code, 1 at once | 21.8 → 28.1 tok/s | 12.2 → 21.2 tok/s |
+| Code, 4 at once | 33.3 → 41.8 tok/s | 25.1 → 38.0 tok/s |
+| Code, 8 at once | 49.6 → 56.7 tok/s | 38.0 → 52.5 tok/s |
+| Prose, 1 at once | 11.2 → 14.6 tok/s | 7.0 → 12.4 tok/s |
+| Prose, 4 at once | 26.4 → 35.3 tok/s | 17.2 → 28.6 tok/s |
+| Prose, 8 at once | 34.3 → 39.5 tok/s | 22.6 → 33.9 tok/s |
+
+The logits of 1,024 tokens have the same hash before and after with all three files, in
+prompt passes and as in decoding, and no width changes a result
 ([output](artifacts/2026-12-31-q8-staging/checks.txt)). `muse_glimmer.gguf_gpu`
 fails when a wrong part is staged.

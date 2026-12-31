@@ -3,6 +3,16 @@ SHA-256 (first 20 digits) of the FP32 logits of 1,024 random tokens, Q8_0: promp
 before prefill 0a0b003e435b7f8076e2 decode 6da31c1ece7c2588edb5
 after  prefill 0a0b003e435b7f8076e2 decode 6da31c1ece7c2588edb5
 
+The same with UD-Q5_K_XL
+
+before prefill 11aed1ed0e1bbe534319 decode a3a902e6775cbd902f78
+after  prefill 11aed1ed0e1bbe534319 decode a3a902e6775cbd902f78
+
+The same with UD-Q6_K_XL
+
+before prefill 968eb272bd272317be71 decode 96d56a3281fe56118323
+after  prefill 968eb272bd272317be71 decode 96d56a3281fe56118323
+
 muse_glimmer_draft_probe MODEL DRAFT exact, Q8_0, after, two prompts: widths 1, 2, 5, 13 and 16, with and without the drafter, logits and residuals of every layer
 
 40 of 40 lines without a difference
