@@ -1,0 +1,38 @@
+tools/bench_batch.py --widths 1 4 8 with DFlash2, Q8_0, 128 tokens, ABBA, a fresh server per arm. Last, SHA-256 (first 20 digits) of the files of replies.
+
+before
+code, 1 at once: 8.6 tok/s in all
+code, 4 at once: 19.3 tok/s in all
+code, 8 at once: 30.9 tok/s in all
+prose, 1 at once: 5.2 tok/s in all
+prose, 4 at once: 12.2 tok/s in all
+prose, 8 at once: 17.1 tok/s in all
+16 of 16 prompts: one reply at every width
+after
+code, 1 at once: 20.1 tok/s in all
+code, 4 at once: 41.6 tok/s in all
+code, 8 at once: 58.1 tok/s in all
+prose, 1 at once: 12.2 tok/s in all
+prose, 4 at once: 27.9 tok/s in all
+prose, 8 at once: 35.0 tok/s in all
+16 of 16 prompts: one reply at every width
+after
+code, 1 at once: 20.0 tok/s in all
+code, 4 at once: 41.0 tok/s in all
+code, 8 at once: 58.1 tok/s in all
+prose, 1 at once: 12.1 tok/s in all
+prose, 4 at once: 27.3 tok/s in all
+prose, 8 at once: 35.0 tok/s in all
+16 of 16 prompts: one reply at every width
+before
+code, 1 at once: 8.6 tok/s in all
+code, 4 at once: 19.3 tok/s in all
+code, 8 at once: 31.8 tok/s in all
+prose, 1 at once: 5.2 tok/s in all
+prose, 4 at once: 12.4 tok/s in all
+prose, 8 at once: 17.1 tok/s in all
+16 of 16 prompts: one reply at every width
+850a62e271cbc0777284  run 1, before
+850a62e271cbc0777284  run 2, after
+850a62e271cbc0777284  run 3, after
+850a62e271cbc0777284  run 4, before

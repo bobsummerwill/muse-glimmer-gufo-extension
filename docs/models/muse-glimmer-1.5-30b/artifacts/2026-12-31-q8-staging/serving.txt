@@ -1,0 +1,66 @@
+tools/check_serving.py --date 2026-12-30 with Q8_0 and its Q8_0 drafter, after
+
+drafting
+
+ok   code, greedy: 7.4 tok/s plain, 33.2 drafted, 335 of 807 verified drafts accepted
+ok   code, sampled: 7.4 tok/s plain, 24.6 drafted, 313 of 1106 verified drafts accepted
+ok   maths, greedy: 7.4 tok/s plain, 35.7 drafted, 340 of 754 verified drafts accepted
+ok   maths, sampled: 7.4 tok/s plain, 34.7 drafted, 339 of 801 verified drafts accepted
+ok   prose, greedy: 7.4 tok/s plain, 12.8 drafted, 216 of 1105 verified drafts accepted
+ok   prose, sampled: 7.4 tok/s plain, 11.2 drafted, 190 of 1271 verified drafts accepted
+ok   held out explanation, greedy: 7.4 tok/s plain, 12.2 drafted, 60 of 370 verified drafts accepted
+ok   held out Python, greedy: 7.4 tok/s plain, 62.5 drafted, 65 of 80 verified drafts accepted
+ok   held out extraction, greedy: 7.4 tok/s plain, 78.4 drafted, 71 of 75 verified drafts accepted
+ok   held out translation, greedy: 7.4 tok/s plain, 10.5 drafted, 24 of 247 verified drafts accepted
+ok   reasoning: 7.6 tok/s plain, 39.3 drafted, 345 of 650 verified drafts accepted
+ok   JSON schema: 7.4 tok/s plain, 30.3 drafted, 58 of 153 verified drafts accepted
+ok   code beside prose: 7.3 tok/s plain, 31.3 drafted, 336 of 639 verified drafts accepted
+ok   prose beside code: 7.3 tok/s plain, 11.9 drafted, 213 of 873 verified drafts accepted
+ok   no protocol marker in any reply
+
+chat
+
+ok   reasoning, then an answer
+ok   no reasoning
+ok   second turn
+ok   two tool calls
+ok   answer from tool results
+ok   required tool call
+ok   JSON schema
+ok   JSON schema in the prompt: 62 tokens more
+ok   reasoning budget
+ok   two at once
+ok   eight at once
+ok   no protocol marker in any reply
+
+cache
+
+ok   long prompt: 0 of 14570 tokens reused
+ok   second turn: 14606 of 14621 tokens reused
+ok   same prompt again: 14570 of 14570 tokens reused
+ok   after a restart: 14570 of 14570 tokens reused
+ok   no protocol marker in any reply
+
+errors
+
+ok   drafted: a bad image is refused, with a message
+ok   drafted: the next request after a bad image is served
+ok   drafted: a prompt longer than the context is refused, with a message
+ok   drafted: the next request after a prompt longer than the context is served
+ok   drafted: plain, streamed and whole replies are the same, 53 tokens, finish stop
+ok   drafted: tools, streamed and whole replies are the same, 81 tokens, finish tool_calls
+ok   drafted: JSON schema, streamed and whole replies are the same, 84 tokens, finish stop
+ok   drafted: a reply to cut, 17 tokens
+ok   drafted: stop 'Thames' cuts a whole reply
+ok   drafted: stop 'Thames' cuts a streamed reply
+ok   plain: a bad image is refused, with a message
+ok   plain: the next request after a bad image is served
+ok   plain: a prompt longer than the context is refused, with a message
+ok   plain: the next request after a prompt longer than the context is served
+ok   plain: plain, streamed and whole replies are the same, 53 tokens, finish stop
+ok   plain: tools, streamed and whole replies are the same, 81 tokens, finish tool_calls
+ok   plain: JSON schema, streamed and whole replies are the same, 84 tokens, finish stop
+ok   plain: a reply to cut, 17 tokens
+ok   plain: stop 'Thames' cuts a whole reply
+ok   plain: stop 'Thames' cuts a streamed reply
+ok   no protocol marker in any reply
