@@ -861,4 +861,6 @@ the same as well, and prefill is within 1%:
 The logits of 1,024 tokens have the same hash before and after with all three files, in
 prompt passes and as in decoding, and no width changes a result
 ([output](artifacts/2026-12-31-q8-staging/checks.txt)). `muse_glimmer.gguf_gpu`
-fails when a wrong part is staged.
+fails when a wrong part is staged. `tools/check_serving.py long` finds all eleven codes
+at 16,151, 63,524, 126,882 and 247,443 tokens and answers its other questions right
+([output](artifacts/2026-12-31-q8-staging/serving.txt)).
